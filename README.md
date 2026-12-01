@@ -4,7 +4,7 @@ An optional Cinnamon panel applet for the [OneDrive Client for Linux](https://gi
 
 The applet reads the monitor's `monitor-status.json` file. It presents monitor state, cycle results, account identity when available, cached remaining cloud quota and capacity for the local filesystem. It does not open the client's database or make Microsoft Graph requests. The local capacity display describes the filesystem containing `sync_dir`; it is not a recursive measurement of the synchronised files.
 
-The applet depends on the `account` and `storage` status fields from the proposed core telemetry extension. Until that extension is merged and released, use a client build that publishes those fields.
+The applet depends on the `account` and `storage` status fields from the proposed [core telemetry extension](https://github.com/jacobo-upn/onedrive/tree/feature/monitor-status-json). Until that extension is merged and released, use a client build that publishes those fields.
 
 The quota display shows only `remaining_bytes`. The client reduces this cached value after successful local uploads, while `quotaUsed` and `quotaTotal` are not updated in step. The displayed value is not refreshed just for the applet and may become stale after changes made by another client.
 
